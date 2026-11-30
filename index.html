@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecallAi — Futuristic AI Flashcard Engine</title>
+  <meta name="description" content="RecallAi by Pravakar Pani — A high-tech futuristic flashcard creator and active recall engine with up to 1,000 flashcards and exact manual card count control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Minimal Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="RecallAi Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-ring"></span>
+        </span>
+        <span class="brand-name">RecallAi</span>
+        <span class="brand-tag mono">// LAB</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#studio-showcase" class="nav-link">Overview</a>
+        <a href="#creator" class="nav-link">Creator</a>
+        <a href="#study-stage" class="nav-link">Study</a>
+        <a href="#prompt-lab" class="nav-link">Prompt Lab</a>
+        <a href="#responsible-ai" class="nav-link">Responsible AI</a>
+        <a href="#vault" class="nav-link">Vault</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <div class="capacity-pill" id="headerCapacityPill" title="Total flashcards stored out of 1,000 maximum">
+          <span class="capacity-dot"></span>
+          <span class="mono" id="headerCountText">0 / 1,000</span>
+        </div>
+        <button class="btn-ghost btn-sm" id="openSettingsBtn" type="button" aria-label="AI Engine Settings">
+          AI Engine
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section: Futuristic Neural Command Header -->
+    <section id="studio-showcase" class="hero-section">
+      <div class="hero-grid hero-grid-focused">
+        <div class="hero-copy hud-frame">
+          <div class="sys-status-pill mono">
+            <span class="pulse-led" aria-hidden="true"></span>
+            <span>NEURAL.CORE // CONTEXT-LOCK ARMED</span>
+          </div>
+          <p class="eyebrow">// FUTURISTIC MEMORY ARCHITECTURE</p>
+          <h1 class="hero-title">
+            High-tech active recall,<br />
+            <span class="accent-cyan-text">engineered to 1,000 cards.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Precision obsidian-cyber interface for structured active recall. Specify the exact number of flashcards you need—from 1 to the 1,000-card vault ceiling—benchmark 5 prompt engineering strategies, and verify outputs against your source text.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#creator" class="btn-primary">Launch Card Generator</a>
+            <a href="#study-stage" class="btn-secondary">Enter Study Stage</a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="spec-item">
+              <span class="spec-label">VAULT_CEILING</span>
+              <span class="spec-value mono">1,000 CARDS</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">COUNT_CONTROL</span>
+              <span class="spec-value mono">MANUAL [1..1000]</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">PROMPT_STRATEGIES</span>
+              <span class="spec-value mono">5 BENCHMARKED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flashcard Creator Studio -->
+    <section id="creator" class="section-shell">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">FLASHCARD STUDIO</p>
+          <h2 class="section-title">Precision Card Generator</h2>
+        </div>
+        <div class="capacity-meter-card">
+          <div class="capacity-meter-top">
+            <span class="spec-label">VAULT CAPACITY</span>
+            <span class="mono capacity-numbers" id="creatorCapacityText">0 / 1,000 cards</span>
+          </div>
+          <div class="capacity-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="capacityProgressBar">
+            <div class="capacity-bar-fill" id="capacityBarFill" style="width: 0%;"></div>
+          </div>
+          <p class="capacity-subtext" id="capacityRemainingText">1,000 slots available</p>
+        </div>
+      </div>
+
+      <div class="creator-grid">
+        <!-- Left Column: Batch / AI / Notes Generator with Manual Count Control -->
+        <div class="panel leather-surface">
+          <div class="panel-header">
+            <h3 class="panel-title">Batch &amp; Prompt Generator</h3>
+            <span class="badge-subtle mono" id="engineModeBadge">LOCAL SMART ENGINE</span>
+          </div>
+
+          <form id="generatorForm" class="stack-lg" novalidate>
+            <div class="field-group">
+              <label for="topicInput" class="field-label">Topic or Deck Title</label>
+              <input
+                type="text"
+                id="topicInput"
+                class="input-control"
+                placeholder="e.g., Neural Networks, Constitutional Law, Prompt Engineering"
+                maxlength="120"
+              />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="sourceNotesInput" class="field-label">Uploaded Chapter Text, Notes, or Definitions <span class="label-optional">(Optional)</span></label>
+                <div class="field-label-actions">
+                  <label class="link-action file-inline-action">
+                    Upload Chapter (.txt/.md)
+                    <input type="file" id="uploadChapterInput" accept=".txt,.md,.csv" hidden />
+                  </label>
+                  <button type="button" class="link-action" id="loadSampleNotesBtn">Insert Sample Notes</button>
+                </div>
+              </div>
+              <textarea
+                id="sourceNotesInput"
+                class="textarea-control"
+                rows="6"
+                placeholder="Paste chapter text, paragraphs, bullet points, 'Term: Definition' pairs, or upload a .txt/.md chapter file. Contextual & Iterative mode strictly grounds cards to this text."
+              ></textarea>
+            </div>
+
+            <!-- Manual Card Count Control (User Requirement: Manual input + Max 1000 limit) -->
+            <div class="count-control-box">
+              <div class="count-control-header">
+                <label for="manualCardCount" class="field-label">
+                  Cards Needed <span class="label-accent">(Manual Entry · Max 1,000)</span>
+                </label>
+                <span class="mono count-status" id="manualCountStatus">Valid · Within limit</span>
+              </div>
+
+              <div class="manual-count-row">
+                <button type="button" class="stepper-btn mono" data-step="-10" aria-label="Decrease by 10">-10</button>
+                <button type="button" class="stepper-btn mono" data-step="-1" aria-label="Decrease by 1">-1</button>
+
+                <div class="manual-input-wrap">
+                  <input
+                    type="number"
+                    id="manualCardCount"
+                    class="manual-number-input mono"
+                    min="1"
+                    max="1000"
+                    step="1"
+                    value="12"
+                    inputmode="numeric"
+                    aria-describedby="manualCountHint"
+                    required
+                  />
+                  <span class="manual-input-suffix mono">CARDS</span>
+                </div>
+
+                <button type="button" class="stepper-btn mono" data-step="1" aria-label="Increase by 1">+1</button>
+                <button type="button" class="stepper-btn mono" data-step="10" aria-label="Increase by 10">+10</button>
+              </div>
+
+              <div class="preset-row" aria-label="Quick card count presets">
+                <span class="preset-label">Quick fill (max 100):</span>
+                <button type="button" class="preset-chip mono" data-preset="5">5</button>
+                <button type="button" class="preset-chip mono" data-preset="10">10</button>
+                <button type="button" class="preset-chip mono" data-preset="25">25</button>
+                <button type="button" class="preset-chip mono" data-preset="50">50</button>
+                <button type="button" class="preset-chip mono" data-preset="100">100</button>
+              </div>
+
+              <p class="field-hint" id="manualCountHint">
+                Type any exact number from <strong>1</strong> to <strong>1,000</strong>. Generation respects your remaining vault capacity.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label">Click Prompt Type for Instant Output</label>
+                <span class="mono text-muted-xs">LIVE REGENERATION</span>
+              </div>
+              <div class="strategy-pill-bar" id="creatorStrategyPills" role="group" aria-label="Prompt Strategy Quick Switcher">
+                <button type="button" class="strategy-pill mono" data-strategy-pick="zero-shot">01 · Zero-Shot</button>
+                <button type="button" class="strategy-pill mono" data-strategy-pick="one-shot">02 · One-Shot</button>
+                <button type="button" class="strategy-pill mono" data-strategy-pick="few-shot">03 · Few-Shot</button>
+                <button type="button" class="strategy-pill mono" data-strategy-pick="role-based">04 · Role-Based</button>
+                <button type="button" class="strategy-pill mono is-active" data-strategy-pick="contextual-iterative">05 · Contextual</button>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label for="promptStrategySelect" class="field-label">Prompt Engineering Strategy</label>
+                <select id="promptStrategySelect" class="input-control">
+                  <option value="contextual-iterative">05 · Contextual &amp; Iterative (Chapter-Grounded)</option>
+                  <option value="role-based">04 · Role-Based (CS Professor Persona)</option>
+                  <option value="few-shot">03 · Few-Shot (Controlled Q&amp;A Depth)</option>
+                  <option value="one-shot">02 · One-Shot (Formatting Consistency)</option>
+                  <option value="zero-shot">01 · Zero-Shot (Baseline Extraction)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cardStyleSelect" class="field-label">Card Format</label>
+                <select id="cardStyleSelect" class="input-control">
+                  <option value="mixed">Balanced (Concept + Recall)</option>
+                  <option value="qa">Direct Question &amp; Answer</option>
+                  <option value="definition">Term &amp; Precision Definition</option>
+                  <option value="cloze">Cloze / Active Recall</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="replaceModeSelect" class="field-label">Vault Action</label>
+              <select id="replaceModeSelect" class="input-control">
+                <option value="append">Append to Existing Vault</option>
+                <option value="replace">Replace Entire Vault</option>
+              </select>
+            </div>
+
+            <div class="form-feedback" id="generatorFeedback" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary btn-full" id="generateBtn">
+                <span>Generate <span id="generateBtnCount">12</span> Flashcards</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Single Card Manual Authoring & Import/Export -->
+        <div class="stack-lg">
+          <div class="panel metal-surface">
+            <div class="panel-header">
+              <h3 class="panel-title">Single Card Entry</h3>
+              <span class="mono text-muted-xs">DIRECT AUTHORING</span>
+            </div>
+
+            <form id="singleCardForm" class="stack-md" novalidate>
+              <div class="field-group">
+                <label for="singleDeckInput" class="field-label">Deck / Category</label>
+                <input
+                  type="text"
+                  id="singleDeckInput"
+                  class="input-control"
+                  placeholder="General"
+                  maxlength="60"
+                />
+              </div>
+              <div class="field-group">
+                <label for="singleFrontInput" class="field-label">Front (Prompt / Question)</label>
+                <textarea
+                  id="singleFrontInput"
+                  class="textarea-control"
+                  rows="3"
+                  placeholder="Enter the prompt or term..."
+                  required
+                ></textarea>
+              </div>
+              <div class="field-group">
+                <label for="singleBackInput" class="field-label">Back (Answer / Explanation)</label>
+                <textarea
+                  id="singleBackInput"
+                  class="textarea-control"
+                  rows="3"
+                  placeholder="Enter the precision answer..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-feedback" id="singleCardFeedback" role="status" aria-live="polite"></div>
+
+              <button type="submit" class="btn-secondary btn-full" id="addSingleCardBtn">
+                Add Card to Vault
+              </button>
+            </form>
+          </div>
+
+          <div class="panel metal-surface">
+            <div class="panel-header">
+              <h3 class="panel-title">Import &amp; Export</h3>
+              <span class="mono text-muted-xs">MAX 1,000</span>
+            </div>
+            <p class="panel-copy">
+              Export your complete deck for backup or Anki, or import JSON / CSV files (automatically capped at the 1,000-card ceiling).
+            </p>
+            <div class="io-actions">
+              <button type="button" class="btn-ghost" id="exportJsonBtn">Export JSON</button>
+              <button type="button" class="btn-ghost" id="exportCsvBtn">Export CSV</button>
+              <label class="btn-ghost file-btn">
+                Import File
+                <input type="file" id="importFileInput" accept=".json,.csv,.tsv,.txt" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Study Stage -->
+    <section id="study-stage" class="section-shell">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">ACTIVE RECALL</p>
+          <h2 class="section-title">Active Recall Study Stage</h2>
+        </div>
+
+        <div class="study-toolbar">
+          <select id="studyScopeSelect" class="input-control input-sm" aria-label="Study card scope">
+            <option value="asked">Asked Cards Only</option>
+            <option value="all">Full Vault Stack</option>
+          </select>
+          <select id="studyFilterDeck" class="input-control input-sm" aria-label="Filter study deck">
+            <option value="ALL">All Decks</option>
+          </select>
+          <button type="button" class="btn-ghost btn-sm" id="shuffleStudyBtn">Shuffle</button>
+          <button type="button" class="btn-ghost btn-sm" id="speakCardBtn" title="Read card aloud">
+            Read Aloud
+          </button>
+        </div>
+      </div>
+
+      <div class="study-stage-container" id="studyStageContainer">
+        <div class="study-strategy-bar">
+          <span class="mono study-strategy-label">PROMPT TYPE · CLICK TO SWITCH OUTPUT:</span>
+          <div class="strategy-pill-bar" id="studyStrategyPills" role="group" aria-label="Switch Prompt Strategy Output">
+            <button type="button" class="strategy-pill mono" data-strategy-pick="zero-shot">01 Zero-Shot</button>
+            <button type="button" class="strategy-pill mono" data-strategy-pick="one-shot">02 One-Shot</button>
+            <button type="button" class="strategy-pill mono" data-strategy-pick="few-shot">03 Few-Shot</button>
+            <button type="button" class="strategy-pill mono" data-strategy-pick="role-based">04 Role-Based</button>
+            <button type="button" class="strategy-pill mono is-active" data-strategy-pick="contextual-iterative">05 Contextual</button>
+          </div>
+        </div>
+
+        <div class="study-meta-bar">
+          <span class="mono" id="studyCounter">CARD 0 OF 0</span>
+          <span class="mono study-deck-pill" id="studyDeckBadge">NO DECK</span>
+          <span class="mono study-status-pill" id="studyMasteryBadge">NEW</span>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="flashcard-perspective" id="flashcardScene" tabindex="0" role="button" aria-label="Flashcard — press Space or click to flip">
+          <div class="flashcard-3d" id="flashcard3d">
+            <div class="flashcard-face flashcard-front">
+              <div class="card-rim" aria-hidden="true"></div>
+              <div class="card-face-header">
+                <span class="mono card-face-label">FRONT · PROMPT</span>
+                <span class="mono card-face-hint">SPACE / CLICK TO FLIP</span>
+              </div>
+              <div class="card-face-body">
+                <p id="studyFrontText">No flashcards in this view. Create or generate cards above to begin.</p>
+              </div>
+              <div class="card-face-footer">
+                <span class="mono" id="studyCardIdLabel">#000</span>
+                <span class="mono card-strategy-chip" id="studyCardStrategyLabel">05 · CONTEXTUAL</span>
+              </div>
+            </div>
+
+            <div class="flashcard-face flashcard-back">
+              <div class="card-rim" aria-hidden="true"></div>
+              <div class="card-face-header">
+                <span class="mono card-face-label">BACK · ANSWER</span>
+                <span class="mono card-face-hint">SPACE / CLICK TO FLIP</span>
+              </div>
+              <div class="card-face-body">
+                <p id="studyBackText">—</p>
+              </div>
+              <div class="card-face-footer">
+                <span class="mono" id="studyCardIdLabelBack">#000</span>
+                <span class="mono card-strategy-chip" id="studyCardStrategyLabelBack">05 · CONTEXTUAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Controls -->
+        <div class="study-controls">
+          <div class="nav-controls">
+            <button type="button" class="btn-secondary" id="prevCardBtn" aria-label="Previous card">← Prev</button>
+            <button type="button" class="btn-primary" id="flipCardBtn">Flip Card</button>
+            <button type="button" class="btn-secondary" id="nextCardBtn" aria-label="Next card">Next →</button>
+          </div>
+
+          <div class="mastery-controls" aria-label="Mark recall mastery">
+            <button type="button" class="mastery-btn" data-status="learning">Needs Review</button>
+            <button type="button" class="mastery-btn" data-status="familiar">Familiar</button>
+            <button type="button" class="mastery-btn" data-status="mastered">Mastered</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Engineering Lab (5 Structured Prompts & Technique Comparison) -->
+    <section id="prompt-lab" class="section-shell">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">PROMPT ENGINEERING LAB</p>
+          <h2 class="section-title">5 Structured Prompts &amp; Technique Comparison</h2>
+        </div>
+        <div class="lab-meta-pill mono">
+          <span>ACTIVE STRATEGY:</span>
+          <strong id="activeStrategyLabel">05 · CONTEXTUAL &amp; ITERATIVE</strong>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Strategy Tabbed Switcher -->
+      <div class="prompt-tabs" role="tablist" aria-label="Prompt Engineering Strategies">
+        <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-strategy="zero-shot" id="tab-zero-shot">
+          <span class="tab-index mono">01</span>
+          <span class="tab-name">Zero-Shot</span>
+          <span class="tab-tag">Baseline Extraction</span>
+        </button>
+        <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-strategy="one-shot" id="tab-one-shot">
+          <span class="tab-index mono">02</span>
+          <span class="tab-name">One-Shot</span>
+          <span class="tab-tag">Formatting Consistency</span>
+        </button>
+        <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-strategy="few-shot" id="tab-few-shot">
+          <span class="tab-index mono">03</span>
+          <span class="tab-name">Few-Shot</span>
+          <span class="tab-tag">Controlled Q&amp;A Depth</span>
+        </button>
+        <button type="button" class="prompt-tab" role="tab" aria-selected="false" data-strategy="role-based" id="tab-role-based">
+          <span class="tab-index mono">04</span>
+          <span class="tab-name">Role-Based</span>
+          <span class="tab-tag">CS Professor Persona</span>
+        </button>
+        <button type="button" class="prompt-tab is-active" role="tab" aria-selected="true" data-strategy="contextual-iterative" id="tab-contextual-iterative">
+          <span class="tab-index mono">05</span>
+          <span class="tab-name">Contextual &amp; Iterative</span>
+          <span class="tab-tag">Chapter-Grounded + Refinement</span>
+        </button>
+      </div>
+
+      <!-- Tab Panel Content -->
+      <div class="lab-stage" id="promptLabPanel" role="tabpanel" aria-labelledby="tab-contextual-iterative">
+        <div class="lab-grid">
+          <!-- Left: Structured Prompt & Metrics -->
+          <div class="panel leather-surface lab-prompt-panel">
+            <div class="panel-header lab-panel-head">
+              <div>
+                <span class="mono lab-step-badge" id="labStrategyBadge">TECHNIQUE 05</span>
+                <h3 class="panel-title lab-strategy-title" id="labStrategyTitle">Contextual &amp; Iterative Prompting</h3>
+              </div>
+              <div class="lab-header-actions">
+                <button type="button" class="btn-ghost btn-sm" id="copyPromptBtn">Copy Prompt</button>
+                <button type="button" class="btn-primary btn-sm" id="applyStrategyBtn">Use in Creator</button>
+              </div>
+            </div>
+
+            <p class="panel-copy" id="labStrategySummary"></p>
+
+            <!-- 4 Technique Evaluation Bars -->
+            <div class="lab-metrics-grid" id="labMetricsGrid"></div>
+
+            <!-- Structured Prompt Code Block -->
+            <div class="prompt-code-shell">
+              <div class="prompt-code-header">
+                <span class="mono">STRUCTURED PROMPT TEMPLATE</span>
+                <span class="mono" id="labPromptGoalTag">GOAL: STRICT CHAPTER GROUNDING</span>
+              </div>
+              <pre class="prompt-code-block mono" id="labPromptTemplate"></pre>
+            </div>
+          </div>
+
+          <!-- Right: Sample Output & Strength/Trade-off Analysis -->
+          <div class="stack-lg">
+            <div class="panel metal-surface">
+              <div class="panel-header">
+                <h3 class="panel-title">Observed Output Characteristics</h3>
+                <span class="mono text-muted-xs" id="labEvalBadge">BENCHMARK</span>
+              </div>
+
+              <div class="lab-tradeoffs">
+                <div class="tradeoff-block">
+                  <span class="spec-label">STRENGTHS</span>
+                  <ul class="luxury-list" id="labStrengthsList"></ul>
+                </div>
+                <div class="tradeoff-block">
+                  <span class="spec-label">LIMITATIONS / RISK</span>
+                  <ul class="luxury-list is-caution" id="labLimitationsList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel metal-surface">
+              <div class="panel-header">
+                <h3 class="panel-title">Sample Flashcard Output</h3>
+                <span class="mono text-muted-xs" id="labSampleBadge">TEXTBOOK EXCERPT TEST</span>
+              </div>
+              <div class="sample-cards-stack" id="labSampleOutput"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Before / After Prompt Improvement Comparison (Highlighted for Tab 5) -->
+        <div class="panel leather-surface iteration-panel" id="iterationComparisonCard">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 6px;">ITERATIVE REFINEMENT AUDIT</p>
+              <h3 class="panel-title">Before / After Prompt Improvement Comparison</h3>
+            </div>
+            <span class="badge-subtle mono">GROUNDING DELTA: +58% FIDELITY</span>
+          </div>
+
+          <div class="before-after-grid">
+            <div class="comparison-card is-before">
+              <div class="comparison-head">
+                <span class="mono comparison-tag is-warn">BEFORE · UNCONSTRAINED PROMPT (V1)</span>
+                <span class="mono text-muted-xs">HIGH HALLUCINATION RISK</span>
+              </div>
+              <pre class="comparison-prompt mono">Make 5 flashcards from this operating systems text about virtual memory and page replacement.</pre>
+              <div class="comparison-result">
+                <span class="spec-label">OBSERVED FAILURE MODE</span>
+                <p>Invents clock-sweep metrics and Linux kernel version numbers not present in the uploaded chapter, mixes Belady's anomaly with thrashing, and drops page citations.</p>
+              </div>
+            </div>
+
+            <div class="comparison-card is-after">
+              <div class="comparison-head">
+                <span class="mono comparison-tag is-pass">AFTER · CONTEXT-LOCKED ITERATIVE PROMPT (V3)</span>
+                <span class="mono text-muted-xs">STRICTLY CHAPTER-GROUNDED</span>
+              </div>
+              <pre class="comparison-prompt mono">Use ONLY the uploaded Chapter 9 excerpt below. For every flashcard: (1) quote or cite the section/page tag, (2) keep answers <= 45 words, (3) if a requested fact is absent, respond "NOT_IN_SOURCE" instead of guessing.</pre>
+              <div class="comparison-result">
+                <span class="spec-label">VERIFIED IMPROVEMENT</span>
+                <p>Eliminates external drift: 100% of definitions trace directly to Chapter 9 §9.4, Q&amp;A length stays scannable for active recall, and unsupported prompts trigger safe abstention.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 5-Technique Side-by-Side Comparison Matrix -->
+      <div class="panel metal-surface matrix-panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Technique Comparison Matrix</h3>
+          <span class="mono text-muted-xs">ALL 5 STRATEGIES TESTED</span>
+        </div>
+        <div class="matrix-scroll">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Primary Objective</th>
+                <th>Format Consistency</th>
+                <th>Q&amp;A Depth</th>
+                <th>Hallucination Risk</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-matrix-row="zero-shot">
+                <td><strong>01 · Zero-Shot</strong></td>
+                <td>Baseline extraction</td>
+                <td class="mono">Moderate</td>
+                <td class="mono">Surface-level</td>
+                <td class="mono risk-high">High</td>
+                <td>Quick topic brainstorming</td>
+              </tr>
+              <tr data-matrix-row="one-shot">
+                <td><strong>02 · One-Shot</strong></td>
+                <td>Formatting consistency</td>
+                <td class="mono">High</td>
+                <td class="mono">Uniform</td>
+                <td class="mono risk-med">Moderate</td>
+                <td>Strict Front/Back schema</td>
+              </tr>
+              <tr data-matrix-row="few-shot">
+                <td><strong>03 · Few-Shot</strong></td>
+                <td>Controlled Q&amp;A depth</td>
+                <td class="mono">Very High</td>
+                <td class="mono">Calibrated</td>
+                <td class="mono risk-med">Moderate</td>
+                <td>Conceptual &amp; edge-case cards</td>
+              </tr>
+              <tr data-matrix-row="role-based">
+                <td><strong>04 · Role-Based</strong></td>
+                <td>CS Professor persona</td>
+                <td class="mono">High</td>
+                <td class="mono">Rigorous</td>
+                <td class="mono risk-med">Low–Moderate</td>
+                <td>University exam preparation</td>
+              </tr>
+              <tr data-matrix-row="contextual-iterative" class="is-highlighted">
+                <td><strong>05 · Contextual &amp; Iterative</strong></td>
+                <td>Strict chapter grounding</td>
+                <td class="mono">Very High</td>
+                <td class="mono">Source-locked</td>
+                <td class="mono risk-low">Minimal</td>
+                <td>Textbook &amp; PDF chapter study</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Output Verification & Responsible AI Checklist -->
+    <section id="responsible-ai" class="section-shell">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">GOVERNANCE &amp; VERIFICATION</p>
+          <h2 class="section-title">Output Verification &amp; Responsible AI Checklist</h2>
+        </div>
+        <div class="capacity-meter-card verification-meter">
+          <div class="capacity-meter-top">
+            <span class="spec-label">AUDIT READINESS</span>
+            <span class="mono capacity-numbers" id="checklistScoreText">6 / 6 Verified</span>
+          </div>
+          <div class="capacity-bar-track">
+            <div class="capacity-bar-fill" id="checklistBarFill" style="width: 100%;"></div>
+          </div>
+          <p class="capacity-subtext" id="checklistStatusText">All responsible AI safeguards active</p>
+        </div>
+      </div>
+
+      <div class="responsible-grid">
+        <!-- Summary Card: 3 Core Safeguard Pillars -->
+        <div class="panel leather-surface">
+          <div class="panel-header">
+            <h3 class="panel-title">Safeguard Architecture Summary</h3>
+            <span class="badge-subtle mono">RECALLAI PROTOCOL</span>
+          </div>
+          <p class="panel-copy">
+            Flashcards only accelerate learning when every card is factually faithful to course material. RecallAi pairs context-locking prompt constraints with human verification and ethical study boundaries.
+          </p>
+
+          <div class="pillar-stack">
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="mono pillar-num">01</span>
+                <h4>Hallucination Prevention (Context-Locking Prompts)</h4>
+              </div>
+              <p>
+                Prompts enforce strict source boundaries (<em>"Use only the uploaded chapter text; emit <code>NOT_IN_SOURCE</code> rather than extrapolating"</em>), low temperature (<code>0.2–0.5</code>), and explicit schema validation before cards enter the 1,000-card vault.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="mono pillar-num">02</span>
+                <h4>Factual Cross-Verification Against Textbook Pages</h4>
+              </div>
+              <p>
+                Generated Q&amp;A pairs are audited against exact textbook sections, page numbers, equations, and boundary conditions. Any unverified or ambiguous card can be edited or removed directly in the Vault before spaced-repetition review.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-head">
+                <span class="mono pillar-num">03</span>
+                <h4>Ethical Academic Usage</h4>
+              </div>
+              <p>
+                Designed strictly for active recall, concept mastery, and self-testing—never for automated exam completion, plagiarism, or bypassing graded coursework. Source chapters and textbook authors remain attributed in deck metadata.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Verification Checklist -->
+        <div class="panel metal-surface">
+          <div class="panel-header">
+            <h3 class="panel-title">Pre-Study Verification Checklist</h3>
+            <button type="button" class="link-action" id="resetChecklistBtn">Check All</button>
+          </div>
+
+          <div class="checklist-list" id="responsibleChecklist">
+            <label class="checklist-item">
+              <input type="checkbox" class="rai-check" checked />
+              <span class="checklist-box" aria-hidden="true"></span>
+              <span class="checklist-copy">
+                <strong>Context-Lock Active</strong>
+                <span>Prompt restricts generation strictly to uploaded chapter text and forbids external invention.</span>
+              </span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="rai-check" checked />
+              <span class="checklist-box" aria-hidden="true"></span>
+              <span class="checklist-copy">
+                <strong>Abstention Rule Configured</strong>
+                <span>Missing concepts return <code>NOT_IN_SOURCE</code> instead of plausible-sounding filler.</span>
+              </span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="rai-check" checked />
+              <span class="checklist-box" aria-hidden="true"></span>
+              <span class="checklist-copy">
+                <strong>Textbook Page Cross-Check</strong>
+                <span>Definitions, complexity bounds, and formulas verified against cited textbook pages.</span>
+              </span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="rai-check" checked />
+              <span class="checklist-box" aria-hidden="true"></span>
+              <span class="checklist-copy">
+                <strong>Manual Count &amp; 1,000-Card Cap Verified</strong>
+                <span>Customer card count matches study scope without redundant padding near the 1,000-card ceiling.</span>
+              </span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="rai-check" checked />
+              <span class="checklist-box" aria-hidden="true"></span>
+              <span class="checklist-copy">
+                <strong>Human Review Before Mastery</strong>
+                <span>Ambiguous cards edited in Vault and marked <em>Needs Review</em> until source-verified.</span>
+              </span>
+            </label>
+
+            <label class="checklist-item">
+              <input type="checkbox" class="rai-check" checked />
+              <span class="checklist-box" aria-hidden="true"></span>
+              <span class="checklist-copy">
+                <strong>Ethical Academic Integrity</strong>
+                <span>Used solely for active-recall preparation with textbook attribution; no graded work outsourcing.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="vault-audit-box">
+            <div class="audit-row">
+              <span class="spec-label">LIVE VAULT GROUNDING AUDIT</span>
+              <button type="button" class="btn-ghost btn-sm" id="runVaultAuditBtn">Run Audit</button>
+            </div>
+            <p class="audit-output mono" id="vaultAuditOutput">
+              Click "Run Audit" to inspect current vault cards for count compliance, duplicates, and strategy tags.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vault Browser -->
+    <section id="vault" class="section-shell">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">CARD INDEX</p>
+          <h2 class="section-title">Flashcard Vault</h2>
+        </div>
+
+        <div class="vault-toolbar">
+          <input
+            type="search"
+            id="vaultSearchInput"
+            class="input-control input-sm"
+            placeholder="Search cards or tags..."
+            aria-label="Search flashcards"
+          />
+          <select id="vaultStatusFilter" class="input-control input-sm" aria-label="Filter by mastery status">
+            <option value="ALL">All Statuses</option>
+            <option value="new">New</option>
+            <option value="learning">Needs Review</option>
+            <option value="familiar">Familiar</option>
+            <option value="mastered">Mastered</option>
+          </select>
+          <button type="button" class="btn-danger-ghost btn-sm" id="clearVaultBtn">Clear Vault</button>
+        </div>
+      </div>
+
+      <div class="vault-compact-shell panel metal-surface">
+        <div class="vault-stats-row">
+          <span class="mono" id="vaultShowingCount">Showing 0 cards</span>
+          <span class="mono" id="vaultMasterySummary">0% Mastered</span>
+        </div>
+
+        <div class="vault-scroll-window">
+          <div class="vault-grid" id="vaultGrid"></div>
+        </div>
+
+        <div class="vault-pagination" id="vaultPagination" hidden>
+          <button type="button" class="btn-ghost btn-sm" id="vaultLoadMoreBtn">Load More Cards</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">RecallAi</span>
+        <span class="footer-divider">·</span>
+        <span class="footer-credit">Created by <strong>Pravakar Pani</strong></span>
+      </div>
+      <div class="footer-right mono">
+        MAX CAPACITY: 1,000 FLASHCARDS · FUTURISTIC NEURAL EDITION
+      </div>
+    </div>
+  </footer>
+
+  <!-- Edit Card Modal -->
+  <dialog id="editCardModal" class="luxury-modal">
+    <form method="dialog" class="modal-card" id="editCardForm">
+      <div class="modal-header">
+        <h3>Edit Flashcard</h3>
+        <button type="button" class="btn-icon" id="closeEditModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="stack-md">
+        <input type="hidden" id="editCardId" />
+        <div class="field-group">
+          <label for="editCardDeck" class="field-label">Deck / Category</label>
+          <input type="text" id="editCardDeck" class="input-control" maxlength="60" required />
+        </div>
+        <div class="field-group">
+          <label for="editCardFront" class="field-label">Front</label>
+          <textarea id="editCardFront" class="textarea-control" rows="3" required></textarea>
+        </div>
+        <div class="field-group">
+          <label for="editCardBack" class="field-label">Back</label>
+          <textarea id="editCardBack" class="textarea-control" rows="4" required></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="cancelEditModalBtn">Cancel</button>
+        <button type="submit" class="btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Optional AI Engine Settings Modal -->
+  <dialog id="settingsModal" class="luxury-modal">
+    <form method="dialog" class="modal-card" id="settingsForm">
+      <div class="modal-header">
+        <h3>AI Generation Engine</h3>
+        <button type="button" class="btn-icon" id="closeSettingsModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="stack-md">
+        <p class="panel-copy">
+          RecallAi connects automatically to its <strong>Render Python Backend</strong> when deployed, or runs offline using the built-in <strong>Local Smart Engine</strong>. You can also set a custom Render Backend URL or Gemini API key below.
+        </p>
+        <div class="field-group">
+          <label for="backendUrlInput" class="field-label">Render Backend API URL <span class="label-optional">(Optional if hosted together)</span></label>
+          <input
+            type="url"
+            id="backendUrlInput"
+            class="input-control mono"
+            placeholder="https://your-recallai-backend.onrender.com"
+            autocomplete="off"
+          />
+          <span class="field-hint mono" id="backendStatusText">Checking backend connection...</span>
+        </div>
+        <div class="field-group">
+          <label for="geminiApiKeyInput" class="field-label">Gemini API Key <span class="label-optional">(Optional · stored locally in browser)</span></label>
+          <input
+            type="password"
+            id="geminiApiKeyInput"
+            class="input-control mono"
+            placeholder="AIza..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="field-group">
+          <label for="geminiModelInput" class="field-label">Model</label>
+          <input
+            type="text"
+            id="geminiModelInput"
+            class="input-control mono"
+            value="gemini-2.5-flash"
+          />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="clearApiKeyBtn">Use Local Engine</button>
+        <button type="submit" class="btn-primary">Save Configuration</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
